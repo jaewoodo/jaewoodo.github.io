@@ -75,6 +75,7 @@ keywords = [k.strip() for k in str(B.get("키워드", "")).split(",") if k.strip
 
 intl = [p for p in papers if str(p[4]).upper() == "Y"]
 indexed = [p for p in papers if p[5] in ("SSCI", "SCOPUS")]
+kci = [p for p in papers if str(p[5]).startswith("KCI")]
 
 
 # ---------- pieces ----------
@@ -227,7 +228,7 @@ summary small{{color:var(--mute);font-weight:500}}
 .pl li{{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}}
 .pl a{{font-weight:600;text-decoration:none}}.pl a:hover{{text-decoration:underline}}
 .pl p{{margin:3px 0 0;font-size:14.5px;color:var(--mute)}}.pl p b{{color:var(--ink)}}
-.tg{{font-style:normal;font-size:12.5px;font-weight:700;background:var(--acc);color:#fff;border-radius:4px;padding:1px 6px;margin-left:4px}}
+.tg{{font-style:normal;font-size:12.5px;font-weight:700;background:var(--sea);color:#fff;border-radius:4px;padding:1px 6px;margin-left:4px}}
 .bk{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px;list-style:none;padding:0}}
 .bk li{{background:var(--sea);color:#fff;border-radius:4px 10px 10px 4px;padding:18px 16px 16px 20px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 6px 0 0 #0d3b20}}
 .bk a{{text-decoration:none;font-weight:700;line-height:1.35}}.bk small{{opacity:.8}}
@@ -292,7 +293,7 @@ footer .fine{{opacity:.75;font-size:14px;margin-top:30px}}
 <p class="sub">논문 제목을 누르면 원문 링크나 구글 학술검색으로 이동합니다. 전체 인용 정보는 <a href="{e(B.get("구글스칼라"))}">Google Scholar</a>와 <a href="{e(B.get("KCI"))}">KCI</a>에서 볼 수 있습니다.</p>
 <div class="stats">
 <div><b>{len(papers)}</b><span>학술논문</span></div><div><b>{len(intl)}</b><span>국제 학술지·저서</span></div>
-<div><b>{len(indexed)}</b><span>SSCI·SCOPUS</span></div><div><b>{len(books)}</b><span>저서</span></div><div><b>{len(reports)}</b><span>연구보고서</span></div>
+<div><b>{len(indexed)}</b><span>SSCI·SCOPUS</span></div><div><b>{len(kci)}</b><span>KCI 등재지</span></div><div><b>{len(books)}</b><span>저서</span></div>
 </div>
 <h3>저서</h3>
 <ul class="bk">{"".join(f'<li><a href="{e(l)}">{e(t)}</a><small>{e(p)} · {e(y)}</small></li>' for y, t, p, l in books)}</ul>
