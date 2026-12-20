@@ -1,0 +1,26 @@
+# content.xlsx 나 build.py 를 올리면 홈페이지(index.html)를 다시 만들어 저장소에 반영합니다.
+# GitHub Pages 는 main 브랜치 맨 위 폴더를 그대로 보여 줍니다.
+name: 홈페이지 갱신
+on:
+  push:
+    branches: [main]
+    paths: [content.xlsx, build.py, "images/**", .github/workflows/deploy.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl
+      - run: python build.py content.xlsx .
+      - name: 바뀐 결과 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html sitemap.xml robots.txt
+          git diff --cached --quiet || (git commit -m "홈페이지 자동 갱신" && git pull --rebase && git push)
