@@ -75,7 +75,7 @@ keywords = [k.strip() for k in str(B.get("키워드", "")).split(",") if k.strip
 
 intl = [p for p in papers if str(p[4]).upper() == "Y"]
 indexed = [p for p in papers if p[5] in ("SSCI", "SCOPUS")]
-kci = [p for p in papers if str(p[5]).startswith("KCI")]
+kci = [p for p in papers if p[5] == "KCI 등재"]
 
 
 # ---------- pieces ----------
