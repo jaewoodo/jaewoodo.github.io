@@ -150,7 +150,7 @@ h1 small{{display:block;font-size:.36em;font-weight:500;opacity:.8;letter-spacin
 .btn{{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--acc);color:#fff}}
 .btn.o{{background:transparent;border:1.5px solid #ffffffaa}}
 .btn:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{{outline:3px solid #f0c060;outline-offset:2px}}
-.hp{{margin:0;border-radius:14px;overflow:hidden;position:relative}}.hr{{justify-self:end;width:min(100%,360px)}}.hp img{{display:block;width:100%;height:auto}}.hp figcaption{{position:absolute;left:12px;bottom:10px;background:#0d3b20cc;padding:3px 10px;border-radius:6px;font-size:13.5px}}
+.hp{{margin:0;border-radius:14px;overflow:hidden;position:relative}}.hr{{width:100%}}.hp img{{display:block;width:100%;height:auto}}.hp figcaption{{position:static;margin-top:8px;background:none;padding:0;background:#0d3b20cc;padding:3px 10px;border-radius:6px;font-size:13.5px}}
 .gl{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;list-style:none;padding:0;margin:0 0 34px}}.gl figure{{margin:0}}.gl img{{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block}}.gl figcaption{{font-size:14.5px;color:var(--mute);margin-top:8px}}
 img{{max-width:100%;height:auto}}
 .panel{{background:#0d3b20;border-radius:14px 14px 0 0;padding:24px 22px 20px}}
@@ -249,7 +249,7 @@ footer .fine{{opacity:.75;font-size:14px;margin-top:30px}}
 <ul class="kw">{"".join(f"<li>{e(k)}</li>" for k in keywords)}</ul>
 <div class="cta"><a class="btn" href="#topics">강연·자문 요청</a><a class="btn o" href="#research">논문·저서 보기</a></div>
 </div>
-<div class="hr">{f'<figure class="hp"><img src="{e(hero_photo[0])}" alt="{e(name)} {e(hero_photo[1])}" width="328" height="440"><figcaption>{e(hero_photo[1])}</figcaption></figure>' if hero_photo else ""}
+<div class="hr">{f'<figure class="hp"><img src="{e(hero_photo[0])}" alt="{e(name)} {e(hero_photo[1])}" width="1290" height="708"><figcaption>{e(hero_photo[1])}</figcaption></figure>' if hero_photo else ""}
 </div>
 <div class="panel" aria-label="전문 분야">
 <p class="pt">{e(B.get("활동소개"))}</p>
