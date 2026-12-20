@@ -16,6 +16,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import quote
 
+import hashlib
+
 import openpyxl
 
 ROOT = Path(__file__).resolve().parent
@@ -60,6 +62,13 @@ hero_photo = next((r for r in photos if r[2] == "대표"), None)
 gallery = [r for r in photos if r[2] == "현장"]
 
 today = dt.date.today()
+
+
+def ver(path):
+    """Image URL with a content hash, so browsers fetch a changed photo at once."""
+    f = ROOT / path
+    return f"{path}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}" if f.exists() else path
+
 name, ename = B.get("이름", ""), B.get("영문이름", "")
 site_url = (B.get("사이트주소") or "").rstrip("/") + "/"
 keywords = [k.strip() for k in str(B.get("키워드", "")).split(",") if k.strip()]
@@ -88,7 +97,7 @@ def career_rows(kind):
 
 photo = B.get("사진파일") or ""
 has_photo = bool(photo) and (ROOT / photo).exists()
-avatar = (f'<img class="av" src="{e(photo)}" alt="{e(name)} 사진" width="132" height="132">' if has_photo
+avatar = (f'<img class="av" src="{e(ver(photo))}" alt="{e(name)} 사진" width="132" height="132">' if has_photo
           else f'<div class="av" aria-hidden="true">{e(name[:1])}</div>')
 
 jsonld = {
@@ -249,7 +258,7 @@ footer .fine{{opacity:.75;font-size:14px;margin-top:30px}}
 <ul class="kw">{"".join(f"<li>{e(k)}</li>" for k in keywords)}</ul>
 <div class="cta"><a class="btn" href="#topics">강연·자문 요청</a><a class="btn o" href="#research">논문·저서 보기</a></div>
 </div>
-<div class="hr">{f'<figure class="hp"><img src="{e(hero_photo[0])}" alt="{e(name)} {e(hero_photo[1])}" width="1290" height="708"><figcaption>{e(hero_photo[1])}</figcaption></figure>' if hero_photo else ""}
+<div class="hr">{f'<figure class="hp"><img src="{e(ver(hero_photo[0]))}" alt="{e(name)} {e(hero_photo[1])}" width="1290" height="708"><figcaption>{e(hero_photo[1])}</figcaption></figure>' if hero_photo else ""}
 </div>
 <div class="panel" aria-label="전문 분야">
 <p class="pt">{e(B.get("활동소개"))}</p>
@@ -298,7 +307,7 @@ footer .fine{{opacity:.75;font-size:14px;margin-top:30px}}
 
 <section id="media" class="band"><div class="w">
 <h2>언론·방송</h2>
-{'<ul class="gl">' + "".join(f'<li><figure><img src="{e(f)}" alt="{e(d)}" loading="lazy" width="1600" height="1000"><figcaption>{e(d)}</figcaption></figure></li>' for f, d, u in gallery) + "</ul>" if gallery else ""}
+{'<ul class="gl">' + "".join(f'<li><figure><img src="{e(ver(f))}" alt="{e(d)}" loading="lazy" width="1600" height="1000"><figcaption>{e(d)}</figcaption></figure></li>' for f, d, u in gallery) + "</ul>" if gallery else ""}
 <ul class="ml">{"".join(f'<li><span class="y">{e(d)}</span><span class="src">{e(s)} <small>{e(k)}</small></span>{f"<a href={chr(34)}{e(l)}{chr(34)} rel=noopener>{e(t)}</a>" if l else f"<span>{e(t)}</span>"}</li>' for d, s, k, t, l in media)}</ul>
 {'<ul class="vd">' + "".join(f'<li><a href="https://www.youtube.com/watch?v={e(v)}" style="background-image:url(https://i.ytimg.com/vi/{e(v)}/hqdefault.jpg)" aria-label="{e(t)} 유튜브에서 보기"></a><span>{e(t)}</span></li>' for v, t in videos) + "</ul>" if videos else ""}
 </div></section>
