@@ -227,7 +227,7 @@ summary small{{color:var(--mute);font-weight:500}}
 .tools input{{flex:1 1 220px;min-height:44px;font:inherit;font-size:16px;padding:0 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}}
 .pl{{list-style:none;padding:0;margin:0}}
 .pl li{{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}}
-.tk strong,.tk a{{font-size:17px}}.tk li{{grid-template-columns:7.5em minmax(0,1fr)}}
+.tk strong,.tk a{{font-size:17px}}.tk li{{grid-template-columns:5em minmax(0,1fr)}}
 .cum{{border-left:4px solid var(--acc);padding:6px 0 6px 14px;margin:0 0 24px;font-size:17.5px;font-weight:600;max-width:52em}}
 .pl a{{font-weight:600;text-decoration:none}}.pl a:hover{{text-decoration:underline}}
 .pl p{{margin:3px 0 0;font-size:14.5px;color:var(--mute)}}.pl p b{{color:var(--ink)}}
@@ -285,7 +285,7 @@ footer .fine{{opacity:.75;font-size:14px;margin-top:30px}}
 <h2>전문 분야와 활동</h2>
 <p class="sub">{e(B.get("활동소개"))} 분야마다 대표적인 연구, 강연, 자문을 모았습니다.</p>
 <div class="tp">{"".join(f'''<article id="t{i}"><h3>{e(t)}</h3><p>{e(d)}</p>
-<ul class="ka">{"".join(f"<li>{f'<b>{e(y)}</b>' if y else ''}{e(x)}</li>" for y, x in sorted(keyacts.get(t, []), key=lambda k: -num(k[0])))}</ul>
+<ul class="ka">{"".join(f"<li>{f'<b>{e(y)}</b>' if y else ''}{e(x)}</li>" for y, x in sorted(keyacts.get(t, []), key=lambda k: -num(k[0], 9999)))}</ul>
 <small>주요 대상 · {e(a)}</small></article>''' for i, (t, d, a) in enumerate(topics))}</div>
 <div class="ask"><p><strong>강연·자문 요청</strong> 일시, 대상과 인원, 원하는 주제, 형식(대면/온라인)을 적어 메일로 보내 주시면 답을 드립니다.</p>
 <a class="btn" href="mailto:{e(B.get("이메일"))}">{e(B.get("이메일"))}</a></div>
@@ -293,7 +293,7 @@ footer .fine{{opacity:.75;font-size:14px;margin-top:30px}}
 
 {f'''<section id="talks" class="band"><div class="w">
 <h2>대표 강연</h2>
-<p class="sub">학회, 정책포럼, 교육부와 교육청, 연수기관에서 맡았던 주요 강연입니다.</p>
+<p class="sub">학회와 정책포럼, 교육부·교육청과 연수기관, 대학에서 맡았던 주요 강연입니다.</p>
 {f'<p class="cum">{e(B["강연누적"])}</p>' if B.get("강연누적") else ""}
 <ol class="pl tk">{"".join(f'<li><span class="y">{e(y)}</span><div>{f"<a href={chr(34)}{e(l)}{chr(34)} rel=noopener>{e(t)}</a>" if l else f"<strong>{e(t)}</strong>"}<p>{e(o)}{" · " + e(a) if a else ""}</p></div></li>' for y, t, o, a, l in talks)}</ol>
 </div></section>
