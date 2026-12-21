@@ -109,7 +109,8 @@ summary small{color:var(--mute);font-weight:500}
 .tools input{flex:1 1 220px;min-height:44px;font:inherit;font-size:16px;padding:0 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 .pl{list-style:none;padding:0;margin:0}
 .pl li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-.tk strong,.tk a{font-size:17px}
+.tk strong,.tk a{font-size:17px}.tk li{grid-template-columns:7.5em minmax(0,1fr)}
+.cum{border-left:4px solid var(--acc);padding:6px 0 6px 14px;margin:0 0 24px;font-size:17.5px;font-weight:600;max-width:52em}
 .pl a{font-weight:600;text-decoration:none}.pl a:hover{text-decoration:underline}
 .pl p{margin:3px 0 0;font-size:14.5px;color:var(--mute)}.pl p b{color:var(--ink)}
 .tg{font-style:normal;font-size:12.5px;font-weight:700;background:var(--sea);color:#fff;border-radius:4px;padding:1px 6px;margin-left:4px}
@@ -155,7 +156,7 @@ footer .fine{opacity:.75;font-size:14px;margin-top:30px}
 <section id="about" class="band"><div class="w">
 <h2>소개</h2>
 <div class="g2">
-<div><p class="bio">공주교육대학교 교육학과 교수입니다. 미국 테네시대학교(녹스빌)에서 교육공학 전공으로 박사학위를 받았고, 한국교육개발원 연구위원으로 디지털교육지원센터를 총괄했습니다. 교육부·한국교육학술정보원과 함께 「교원 AI·디지털 교육 역량체계」 개발과 고도화를 이끌었고, 디지털 기반 교육혁신 연구학교의 운영성과 분석, AI 디지털교과서와 에듀테크 정책 연구를 수행하고 있습니다. 질적연구방법과 AI의 접점을 다루는 연구자로서 학회 워크숍과 대학 강의를 이어가고 있으며, 전국 시·도교육청과 학교, 대학, 공공기관에서 미래교육과 교사의 역할을 주제로 강연하고 자문합니다.</p>
+<div><p class="bio">공주교육대학교 교육학과 교수입니다. 미국 테네시대학교(녹스빌)에서 교육공학 전공으로 박사학위를 받았고, 한국교육개발원 연구위원으로 디지털교육지원센터를 총괄했습니다. AI·디지털 교육을 연구하면서도 기술보다 먼저 교육의 본질, 곧 무엇을 왜 배우고 가르치는지를 묻는 일을 중요하게 생각합니다. 교육부·한국교육학술정보원과 함께 「교원 AI·디지털 교육 역량체계」 개발과 고도화를 이끌었고, 디지털 기반 교육혁신 연구학교의 운영성과 분석과 AI·디지털 교육 정책 연구를 수행하고 있습니다. 질적연구방법과 AI의 접점을 다루는 연구자로서 학회 워크숍과 대학 강의를 이어가고 있으며, 전국 시·도교육청과 학교, 대학, 공공기관에서 AI 시대 교육의 방향과 교사의 역할을 주제로 강연하고 자문합니다.</p>
 <h3>위원회</h3>
 <ul class="cm"><li class="now"><em>현</em>국무총리 소속 아동정책조정위원회 민간위원 <small>(2026~)</small></li><li class="now"><em>현</em>한국디지털교육협회 자문위원 <small>(2025~)</small></li><li class="now"><em>현</em>에듀테크 소프트랩 사업관리위원회 <small>(2025~)</small></li><li class="now"><em>현</em>학습경험인정제 이수인정평가심의위원회 <small>(2025~)</small></li><li class="now"><em>현</em>질적연구학회 편집위원 <small>(2024~)</small></li><li class="now"><em>현</em>국가교육발전 현장지원단 T/F <small>(2025~)</small></li><li class="was"><em>전</em>국가교육발전계획 지원위원회 <small>(2024-2025)</small></li><li class="was"><em>전</em>26년 디지털기반교육혁신역량강화연수 시·도교육청 평가위원 <small>(2026)</small></li><li class="was"><em>전</em>25년 디지털기반교육혁신역량강화연수 시·도교육청 평가위원 <small>(2025)</small></li><li class="was"><em>전</em>시도교육청 평가위원 <small>(2024)</small></li><li class="was"><em>전</em>에듀테크 진흥방안 TF <small>(2023)</small></li><li class="was"><em>전</em>한국사학진흥재단 연구심의위원 <small>(2023-2024)</small></li><li class="was"><em>전</em>교육부 교육정책 자문위원 <small>(디지털교육 분과)(2023-2024)</small></li></ul></div>
 <div><h3 style="margin-top:0">학력</h3><ul class="tl"><li><span class="y">2018.08</span><div><strong>The University of Tennessee, Knoxville</strong> 철학박사(Ph.D.)<p>교육심리 및 상담학과 · 학습환경 및 교육연구(교육공학·교육심리·문화연구 융합)</p></div></li><li><span class="y">2017.05</span><div><strong>The University of Tennessee, Knoxville</strong> 교육공학 석사(M.S., Concurrent Degree)</div></li></ul>
@@ -165,10 +166,10 @@ footer .fine{opacity:.75;font-size:14px;margin-top:30px}
 <section id="topics" class="band alt"><div class="w">
 <h2>전문 분야와 활동</h2>
 <p class="sub">2018년부터 교육부 중앙교육연수원, 전국 시·도교육청과 학교, 대학, 학회에서 강연해 왔고, 2019년부터 정부와 공공기관, 교육청의 정책과 사업에 자문하고 있습니다. 분야마다 대표적인 연구, 강연, 자문을 모았습니다.</p>
-<div class="tp"><article id="t0"><h3>AI 시대 교육과 교원 역량</h3><p>AI가 수업에 들어올 때 교사가 세워야 할 좋은 수업의 기준, 교원 AI·디지털 교육 역량체계의 구조와 활용</p>
+<div class="tp"><article id="t0"><h3>AI 시대 교육과 교원 역량</h3><p>AI가 수업에 들어와도 변하지 않는 교육의 본질과 교사가 세워야 할 좋은 수업의 기준, 교원 AI·디지털 교육 역량체계의 구조와 활용</p>
 <ul class="ka"><li><b>2026</b>AI·디지털 기반 교육혁신 교원역량체계 현행화 및 고도화 연구 (연구책임, 한국교육학술정보원) · 교육부 「교원 AI·디지털 교육 역량체계」의 근거</li><li><b>2026</b>AI·디지털 기반 교육혁신 연수 효과성 측정 개선방안 연구 (연구책임) · 연수 효과성 진단도구 개발</li><li><b>2026</b>디지털기반교육혁신역량강화연수 시·도교육청 평가위원 (2025, 2026)</li><li><b>2023</b>T.O.U.C.H 교사단 1기 연수과정 개발 총괄 (한국교육개발원 디지털교육지원센터)</li></ul>
-<small>주요 대상 · 교원 연수, 교장·교감 자격 연수, 교육전문직 연수</small></article><article id="t1"><h3>AI·디지털 기반 수업과 학교 혁신</h3><p>AI 디지털교과서와 에듀테크를 수업 목표에 맞게 고르고 쓰는 법, 연구학교 운영성과와 학습데이터 기반 맞춤형 수업</p>
-<ul class="ka"><li><b>2026</b>2025년 디지털 기반 학생 맞춤교육 연구학교 운영성과 분석 (공동연구, 한국교육학술정보원)</li><li><b>2025</b>학습지원 소프트웨어 선정 기준 및 가이드라인 개발 연구 (연구책임, 한국교육학술정보원)</li><li><b>2025</b>2024년 디지털 기반 교육혁신 연구학교 운영성과 분석 (연구책임, 한국교육학술정보원)</li><li><b>2025</b>『성장하는 교사, 다섯가지 질문: AI디지털 기반 수업 실천 가이드북』 (서울특별시교육청)</li><li><b>2025</b>EBS 특집 다큐 〈AI 디지털교과서, 수업을 혁신하다!〉 출연 및 자문</li></ul>
+<small>주요 대상 · 교원 연수, 교장·교감 자격 연수, 교육전문직 연수</small></article><article id="t1"><h3>AI·디지털 기반 수업과 학교 혁신</h3><p>AI·디지털 도구와 에듀테크를 수업 목표에 맞게 고르고 쓰는 법, 연구학교 운영성과와 학습데이터 기반 맞춤형 수업</p>
+<ul class="ka"><li><b>2026</b>2025년 디지털 기반 학생 맞춤교육 연구학교 운영성과 분석 (공동연구, 한국교육학술정보원)</li><li><b>2025</b>학습지원 소프트웨어 선정 기준 및 가이드라인 개발 연구 (연구책임, 한국교육학술정보원)</li><li><b>2025</b>2024년 디지털 기반 교육혁신 연구학교 운영성과 분석 (연구책임, 한국교육학술정보원)</li><li><b>2025</b>『성장하는 교사, 다섯가지 질문: AI디지털 기반 수업 실천 가이드북』 (서울특별시교육청)</li></ul>
 <small>주요 대상 · 선도교사·연구학교, 수업 컨설팅, 예비교사 특강</small></article><article id="t2"><h3>질적연구와 생성형 AI</h3><p>생성형 AI와 ATLAS.ti 등 디지털 도구를 활용한 질적자료 수집·분석, 연구윤리와 연구자의 판단</p>
 <ul class="ka"><li><b>2025</b>『질적 종단연구방법론』 (학지사)</li><li>고려대, 전남대, 홍익대, 호남대, 전주교대, 서울시교육청, 한국교육학술정보원 등에서 질적연구방법 강의</li></ul>
 <small>주요 대상 · 학회 워크숍, 대학원 방법론 강의, 연구자 연수</small></article><article id="t3"><h3>미래교육 정책과 교육 형평성</h3><p>디지털 기반 교육혁신 정책, AI 격차와 포용적 AI 교육, 교육 형평성</p>
@@ -180,8 +181,9 @@ footer .fine{opacity:.75;font-size:14px;margin-top:30px}
 
 <section id="talks" class="band"><div class="w">
 <h2>대표 강연</h2>
-<p class="sub">학회, 정책포럼, 교육청과 연수기관에서 맡았던 주요 강연입니다.</p>
-<ol class="pl tk"><li><span class="y">2026</span><div><strong>AI 시대, 질적연구와 생성형 AI의 공존을 위한 이해와 실천</strong><p>한국질적탐구학회 춘계학술대회 워크숍 · 연구자·대학원생</p></div></li><li><span class="y">2026</span><div><strong>AI 정책 콘서트 좌장</strong><p>2026 2차 충청권 교육감협의회 · 교육감·교육청 관계자</p></div></li><li><span class="y">2025</span><div><strong>AI 시대 질적연구자의 선택: 기술과 함께 성장하는 연구 실천 전략</strong><p>한국교육인류학회 하계 워크숍 · 연구자·대학원생</p></div></li><li><span class="y">2025</span><div><strong>기술의 발전은 질적연구 수행을 어떻게 바꿀 것인가?</strong><p>질적연구학회 질적연구방법론 워크숍 · 연구자·대학원생</p></div></li><li><span class="y">2024</span><div><a href="https://www.kedi.re.kr/khome/main/announce/selectBroadAnnounceForm.do?selectTp=0&amp;board_sq_no=3&amp;article_sq_no=35876" rel=noopener>디지털 전환 시대 공교육 가치 실현을 위한 학교 교육의 혁신 과제 (지정토론)</a><p>제213차 KEDI 교육정책포럼 · 정책 관계자</p></div></li><li><span class="y">2024</span><div><strong>ATLAS.ti를 활용한 질적자료분석</strong><p>질적연구학회 질적연구방법론 워크숍 · 연구자·대학원생</p></div></li></ol>
+<p class="sub">학회, 정책포럼, 교육부와 교육청, 연수기관에서 맡았던 주요 강연입니다.</p>
+<p class="cum">2023–2025년 교장 자격연수 국가정책과정(교육부 중앙교육연수원)을 비롯해 전국 교장·교감·교육전문직·교사 대상 AI·디지털 교육 강의 200여 회</p>
+<ol class="pl tk"><li><span class="y">2026.08.25</span><div><strong>AI 대전환 시대, 교육의 방향을 다시 묻다: 무엇이 더 중요해지고, 무엇을 준비할 것인가?</strong><p>한국교육개발원(KEDI) 창립 54주년 기념식 및 기념포럼 · 교육 정책·연구 관계자</p></div></li><li><span class="y">2026.06.23–24</span><div><strong>교원 AI·디지털 교육역량체계 및 전문성 영역 안내</strong><p>2026년 인공지능 활용 선도교사 연수 사전워크숍 · 선도교사 약 1만 명 실시간 참여</p></div></li><li><span class="y">2026.04.01</span><div><strong>연구학교 효과성 측정을 위한 안내와 제언</strong><p>2026년 AI디지털 활용 연구학교 오리엔테이션 · 연구학교 교원</p></div></li><li><span class="y">2026.03.19</span><div><strong>교원의 AI·디지털 역량강화방안</strong><p>2026년 전국교육연수원 연수 담당자 역량강화과정 · 교육연수원 연수 담당자</p></div></li><li><span class="y">2026.02.03</span><div><strong>AI 시대 교원의 역량 강화 방향과 「교원 AI·디지털 교육 역량체계」</strong><p>교원 AI·디지털 교육 역량체계 이해·활용을 위한 시·도 업무담당관 및 대표강사 워크숍 · 시·도교육청 업무담당관, 대표강사</p></div></li><li><span class="y">2026</span><div><strong>AI 시대, 질적연구와 생성형 AI의 공존을 위한 이해와 실천</strong><p>한국질적탐구학회 춘계학술대회 워크숍 · 연구자·대학원생</p></div></li><li><span class="y">2026</span><div><strong>AI 정책 콘서트 좌장</strong><p>2026 2차 충청권 교육감협의회 · 교육감·교육청 관계자</p></div></li><li><span class="y">2025.03.08</span><div><strong>디지털 기반 교육혁신의 방향</strong><p>2025학년도 수업혁신사례 연구대회 사전설명회 · 교원</p></div></li><li><span class="y">2025</span><div><strong>AI 시대 질적연구자의 선택: 기술과 함께 성장하는 연구 실천 전략</strong><p>한국교육인류학회 하계 워크숍 · 연구자·대학원생</p></div></li><li><span class="y">2025</span><div><strong>기술의 발전은 질적연구 수행을 어떻게 바꿀 것인가?</strong><p>질적연구학회 질적연구방법론 워크숍 · 연구자·대학원생</p></div></li><li><span class="y">2024</span><div><a href="https://www.kedi.re.kr/khome/main/announce/selectBroadAnnounceForm.do?selectTp=0&amp;board_sq_no=3&amp;article_sq_no=35876" rel=noopener>디지털 전환 시대 공교육 가치 실현을 위한 학교 교육의 혁신 과제 (지정토론)</a><p>제213차 KEDI 교육정책포럼 · 정책 관계자</p></div></li><li><span class="y">2024</span><div><strong>ATLAS.ti를 활용한 질적자료분석</strong><p>질적연구학회 질적연구방법론 워크숍 · 연구자·대학원생</p></div></li></ol>
 </div></section>
 
 <section id="research" class="band alt"><div class="w">
@@ -216,7 +218,7 @@ footer .fine{opacity:.75;font-size:14px;margin-top:30px}
 <li>연구실 041-850-1725</li>
 <li>공주교육대학교 교육학과 교수</li></ul>
 <ul><li><a href="https://scholar.google.co.kr/citations?hl=ko&amp;user=Ed1tyg8AAAAJ" rel="me noopener">구글스칼라</a></li><li><a href="https://www.kci.go.kr/kciportal/po/citationindex/poCretDetail.kci?citationBean.cretId=CRT002541210&amp;citationBean.artiId=ART002583377" rel="me noopener">KCI</a></li><li><a href="https://www.dbpia.co.kr/author/authorDetail?ancId=915992904" rel="me noopener">DBpia</a></li><li><a href="https://www.yes24.com/product/author/488328" rel="me noopener">예스24 저자</a></li><li><a href="https://store.kyobobook.co.kr/person/detail/1120519201" rel="me noopener">교보문고 저자</a></li></ul></div>
-<p class="fine">최종 업데이트 2026년 12월 20일</p>
+<p class="fine">최종 업데이트 2026년 12월 21일</p>
 </div></footer>
 <script>
 {

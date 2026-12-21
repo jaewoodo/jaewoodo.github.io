@@ -50,7 +50,7 @@ topics = rows(wb["강연주제"], 3)
 keyacts = defaultdict(list)
 for t, y, d in rows(wb["주요활동"], 3):
     keyacts[t].append((y, d))
-talks = sorted(rows(wb["대표강연"], 5), key=lambda t: -num(t[0])) if "대표강연" in wb.sheetnames else []
+talks = sorted(rows(wb["대표강연"], 5), key=lambda t: str(t[0]), reverse=True) if "대표강연" in wb.sheetnames else []
 papers = sorted(rows(wb["논문"], 7), key=lambda p: -num(p[0]))
 books = sorted(rows(wb["저서"], 4), key=lambda b: -num(b[0]))
 reports = sorted(rows(wb["보고서"], 5), key=lambda r: -num(r[0]))
@@ -227,7 +227,8 @@ summary small{{color:var(--mute);font-weight:500}}
 .tools input{{flex:1 1 220px;min-height:44px;font:inherit;font-size:16px;padding:0 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}}
 .pl{{list-style:none;padding:0;margin:0}}
 .pl li{{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}}
-.tk strong,.tk a{{font-size:17px}}
+.tk strong,.tk a{{font-size:17px}}.tk li{{grid-template-columns:7.5em minmax(0,1fr)}}
+.cum{{border-left:4px solid var(--acc);padding:6px 0 6px 14px;margin:0 0 24px;font-size:17.5px;font-weight:600;max-width:52em}}
 .pl a{{font-weight:600;text-decoration:none}}.pl a:hover{{text-decoration:underline}}
 .pl p{{margin:3px 0 0;font-size:14.5px;color:var(--mute)}}.pl p b{{color:var(--ink)}}
 .tg{{font-style:normal;font-size:12.5px;font-weight:700;background:var(--sea);color:#fff;border-radius:4px;padding:1px 6px;margin-left:4px}}
@@ -292,7 +293,8 @@ footer .fine{{opacity:.75;font-size:14px;margin-top:30px}}
 
 {f'''<section id="talks" class="band"><div class="w">
 <h2>대표 강연</h2>
-<p class="sub">학회, 정책포럼, 교육청과 연수기관에서 맡았던 주요 강연입니다.</p>
+<p class="sub">학회, 정책포럼, 교육부와 교육청, 연수기관에서 맡았던 주요 강연입니다.</p>
+{f'<p class="cum">{e(B["강연누적"])}</p>' if B.get("강연누적") else ""}
 <ol class="pl tk">{"".join(f'<li><span class="y">{e(y)}</span><div>{f"<a href={chr(34)}{e(l)}{chr(34)} rel=noopener>{e(t)}</a>" if l else f"<strong>{e(t)}</strong>"}<p>{e(o)}{" · " + e(a) if a else ""}</p></div></li>' for y, t, o, a, l in talks)}</ol>
 </div></section>
 ''' if talks else ""}
