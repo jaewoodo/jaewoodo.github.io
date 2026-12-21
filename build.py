@@ -150,7 +150,8 @@ nav .me{{font-weight:800;opacity:1;margin-right:auto;font-size:17px}}
 header{{background:var(--sea);color:#fff;padding-top:clamp(24px,4vw,56px)}}
 header .w{{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px) clamp(28px,5vw,72px);align-items:center}}
 .panel{{grid-column:1/-1}}
-.ta{{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}}
+.ta{{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}
+@media(min-width:1000px){{.ta{{grid-template-columns:repeat(5,minmax(0,1fr))}}}}
 .av{{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#ffffff1f;display:grid;place-items:center;font-size:44px;font-weight:800;border:3px solid #ffffff40}}
 h1{{font-size:clamp(40px,6vw,64px);line-height:1.05;margin:20px 0 4px;letter-spacing:-.02em}}
 h1 small{{display:block;font-size:.36em;font-weight:500;opacity:.8;letter-spacing:0;margin-top:10px}}
@@ -168,7 +169,7 @@ img{{max-width:100%;height:auto}}
 .pt{{margin:0 0 16px;font-size:17px;line-height:1.55}}
 .ta{{list-style:none;padding:0;margin:0;display:grid;gap:8px}}
 .ta a{{display:grid;gap:2px;text-decoration:none;background:#14532d;border-radius:10px;padding:14px 16px;border-left:4px solid #f0a35e}}
-.ta a:hover{{background:#1b6b3a}}.ta span{{font-weight:700;font-size:18px}}.ta small{{opacity:.8;font-size:14px}}
+.ta li{{display:flex}}.ta a{{flex:1;align-content:start}}.ta a:hover{{background:#1b6b3a}}.ta span{{font-weight:700;font-size:17px;line-height:1.35}}.ta small{{opacity:.8;font-size:14px}}
 .orgs{{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:6px}}.orgs li{{font-size:13.5px;border:1px solid #ffffff40;border-radius:99px;padding:3px 10px}}
 .ka{{list-style:none;padding:0;margin:0 0 14px;font-size:15px}}.ka li{{padding:7px 0;border-top:1px solid var(--line)}}.ka b{{color:var(--acc);margin-right:8px;font-variant-numeric:tabular-nums}}
 .chart{{margin:0;background:#06364a;border-radius:14px 14px 0 0;padding:22px 20px 16px}}
@@ -265,7 +266,6 @@ footer .fine{{opacity:.75;font-size:14px;margin-top:30px}}
 <div class="hr">{f'<figure class="hp"><img src="{e(ver(hero_photo[0]))}" alt="{e(name)} {e(hero_photo[1])}" width="1290" height="708"><figcaption>{e(hero_photo[1])}</figcaption></figure>' if hero_photo else ""}
 </div>
 <div class="panel" aria-label="전문 분야">
-<p class="pt">{e(B.get("활동소개"))}</p>
 <ul class="ta">{"".join(f'<li><a href="#t{i}"><span>{e(t)}</span><small>{e(a)}</small></a></li>' for i, (t, d, a) in enumerate(topics))}</ul>
 <ul class="orgs">{"".join(f"<li>{e(o.strip())}</li>" for o in str(B.get("협력기관", "")).split(",") if o.strip())}</ul>
 </div>

@@ -32,7 +32,8 @@ nav .me{font-weight:800;opacity:1;margin-right:auto;font-size:17px}
 header{background:var(--sea);color:#fff;padding-top:clamp(24px,4vw,56px)}
 header .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px) clamp(28px,5vw,72px);align-items:center}
 .panel{grid-column:1/-1}
-.ta{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.ta{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+@media(min-width:1000px){.ta{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .av{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#ffffff1f;display:grid;place-items:center;font-size:44px;font-weight:800;border:3px solid #ffffff40}
 h1{font-size:clamp(40px,6vw,64px);line-height:1.05;margin:20px 0 4px;letter-spacing:-.02em}
 h1 small{display:block;font-size:.36em;font-weight:500;opacity:.8;letter-spacing:0;margin-top:10px}
@@ -50,7 +51,7 @@ img{max-width:100%;height:auto}
 .pt{margin:0 0 16px;font-size:17px;line-height:1.55}
 .ta{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .ta a{display:grid;gap:2px;text-decoration:none;background:#14532d;border-radius:10px;padding:14px 16px;border-left:4px solid #f0a35e}
-.ta a:hover{background:#1b6b3a}.ta span{font-weight:700;font-size:18px}.ta small{opacity:.8;font-size:14px}
+.ta li{display:flex}.ta a{flex:1;align-content:start}.ta a:hover{background:#1b6b3a}.ta span{font-weight:700;font-size:17px;line-height:1.35}.ta small{opacity:.8;font-size:14px}
 .orgs{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:6px}.orgs li{font-size:13.5px;border:1px solid #ffffff40;border-radius:99px;padding:3px 10px}
 .ka{list-style:none;padding:0;margin:0 0 14px;font-size:15px}.ka li{padding:7px 0;border-top:1px solid var(--line)}.ka b{color:var(--acc);margin-right:8px;font-variant-numeric:tabular-nums}
 .chart{margin:0;background:#06364a;border-radius:14px 14px 0 0;padding:22px 20px 16px}
@@ -147,7 +148,6 @@ footer .fine{opacity:.75;font-size:14px;margin-top:30px}
 <div class="hr"><figure class="hp"><img src="images/ebs-2026.jpg?v=7cf80b3e" alt="도재우 EBS 보도특집 생방송 〈AI가 답하는 시대, 교육의 미래는?〉 (2026)" width="1290" height="708"><figcaption>EBS 보도특집 생방송 〈AI가 답하는 시대, 교육의 미래는?〉 (2026)</figcaption></figure>
 </div>
 <div class="panel" aria-label="전문 분야">
-<p class="pt">2018년부터 교육부 중앙교육연수원, 전국 시·도교육청과 학교, 대학, 학회에서 강연해 왔고, 2019년부터 정부와 공공기관, 교육청의 정책과 사업에 자문하고 있습니다.</p>
 <ul class="ta"><li><a href="#t0"><span>AI 시대 교육과 교원 역량</span><small>교원 연수, 교장·교감 자격 연수, 교육전문직 연수</small></a></li><li><a href="#t1"><span>AI·디지털 기반 수업과 학교 혁신</span><small>선도교사·연구학교, 수업 컨설팅, 예비교사 특강</small></a></li><li><a href="#t2"><span>질적연구와 생성형 AI</span><small>학회 워크숍, 대학원 방법론 강의, 연구자 연수</small></a></li><li><a href="#t3"><span>미래교육 정책과 교육 형평성</span><small>정책 자문, 포럼·토론회, 학부모·시민 강연</small></a></li><li><a href="#t4"><span>대학 교육과 AI 활용 교수법</span><small>대학 교수자, 교수학습지원센터(CTL), 대학 연수</small></a></li></ul>
 <ul class="orgs"><li>교육부</li><li>국가교육위원회</li><li>중앙교육연수원</li><li>한국교육학술정보원</li><li>한국교육개발원</li><li>한국교육과정평가원</li><li>전국 시·도교육청</li><li>대학과 학회</li><li>EBS</li></ul>
 </div>
