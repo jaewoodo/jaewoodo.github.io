@@ -229,7 +229,7 @@ summary small{{color:var(--mute);font-weight:500}}
 .pl{{list-style:none;padding:0;margin:0}}
 .pl li{{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}}
 .tk strong,.tk a{{font-size:17px}}.tk li{{grid-template-columns:5em minmax(0,1fr)}}
-.cum{{border-left:4px solid var(--acc);padding:6px 0 6px 14px;margin:0 0 24px;font-size:17.5px;font-weight:600;max-width:52em}}
+.cum{{list-style:none;border-left:4px solid var(--acc);padding:4px 0 4px 14px;margin:0 0 24px;font-size:17.5px;font-weight:600;max-width:52em}}.cum li{{padding:3px 0}}
 .pl a{{font-weight:600;text-decoration:none}}.pl a:hover{{text-decoration:underline}}
 .pl p{{margin:3px 0 0;font-size:14.5px;color:var(--mute)}}.pl p b{{color:var(--ink)}}
 .tg{{font-style:normal;font-size:12.5px;font-weight:700;background:var(--sea);color:#fff;border-radius:4px;padding:1px 6px;margin-left:4px}}
@@ -294,7 +294,7 @@ footer .fine{{opacity:.75;font-size:14px;margin-top:30px}}
 {f'''<section id="talks" class="band"><div class="w">
 <h2>대표 강연</h2>
 <p class="sub">학회와 정책포럼, 교육부·교육청과 연수기관, 대학에서 맡았던 주요 강연입니다.</p>
-{f'<p class="cum">{e(B["강연누적"])}</p>' if B.get("강연누적") else ""}
+{'<ul class="cum">' + "".join(f"<li>{e(x.strip())}</li>" for x in str(B["강연누적"]).splitlines() if x.strip()) + "</ul>" if B.get("강연누적") else ""}
 <ol class="pl tk">{"".join(f'<li><span class="y">{e(y)}</span><div>{f"<a href={chr(34)}{e(l)}{chr(34)} rel=noopener>{e(t)}</a>" if l else f"<strong>{e(t)}</strong>"}<p>{e(o)}{" · " + e(a) if a else ""}</p></div></li>' for y, t, o, a, l in talks)}</ol>
 </div></section>
 ''' if talks else ""}
